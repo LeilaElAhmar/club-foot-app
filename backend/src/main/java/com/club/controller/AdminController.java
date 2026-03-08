@@ -22,49 +22,6 @@ public class AdminController {
     @Autowired private MatchService matchService;
     @Autowired private CotisationService cotisationService;
     
-    // ==================== GESTION UTILISATEURS ====================
-    
-    @GetMapping("/users")
-    public ResponseEntity<List<User>> getAllUsers() {
-        return ResponseEntity.ok(userService.getAllUsers());
-    }
-    
-    @GetMapping("/users/{id}")
-    public ResponseEntity<User> getUserById(@PathVariable Long id) {
-        return ResponseEntity.ok(userService.getUserById(id));
-    }
-    
-    @PostMapping("/users")
-    public ResponseEntity<User> createUser(@RequestBody User user) {
-        return ResponseEntity.ok(userService.createUser(user));
-    }
-    
-    @PutMapping("/users/{id}")
-    public ResponseEntity<User> updateUser(@PathVariable Long id, @RequestBody User user) {
-        return ResponseEntity.ok(userService.updateUser(id, user));
-    }
-    
-    @PutMapping("/users/{id}/role")
-    public ResponseEntity<User> changeUserRole(@PathVariable Long id, @RequestBody User.Role role) {
-        return ResponseEntity.ok(userService.changeRole(id, role));
-    }
-    
-    @PutMapping("/users/{id}/toggle")
-    public ResponseEntity<User> toggleUserStatus(@PathVariable Long id) {
-        return ResponseEntity.ok(userService.toggleUserStatus(id));
-    }
-    
-    @DeleteMapping("/users/{id}")
-    public ResponseEntity<?> deleteUser(@PathVariable Long id) {
-        userService.deleteUser(id);
-        return ResponseEntity.ok().build();
-    }
-    
-    @GetMapping("/users/role/{role}")
-    public ResponseEntity<List<User>> getUsersByRole(@PathVariable User.Role role) {
-        return ResponseEntity.ok(userService.getUsersByRole(role));
-    }
-    
     // ==================== GESTION JOUEURS ====================
     
     @GetMapping("/joueurs")

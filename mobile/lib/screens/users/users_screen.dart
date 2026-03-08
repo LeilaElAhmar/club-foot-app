@@ -3,7 +3,6 @@ import '../../core/theme/app_theme.dart';
 import '../../models/models.dart';
 import '../../services/api_service.dart';
 import '../../widgets/loading_widget.dart';
-import '../../widgets/empty_state.dart';
 
 class UsersScreen extends StatefulWidget {
   const UsersScreen({super.key});

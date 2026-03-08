@@ -3,7 +3,7 @@ class ApiConfig {
   // Pour Android Emulator: 'http://10.0.2.2:8082/api'
   // Pour iOS Simulator: 'http://localhost:8082/api'
   // Pour appareil physique: 'http://VOTRE_IP:8082/api'
-  static const String baseUrl = 'http://192.168.1.6:8082/api';
+  static const String baseUrl = 'http://127.0.0.1:8082/api';
   
   // Auth endpoints
   static const String login = '$baseUrl/auth/login';
@@ -20,6 +20,13 @@ class ApiConfig {
   static const String adminDocuments = '$baseUrl/admin/documents';
   static const String adminDocumentsUpload = '$adminDocuments/upload';
   static const String adminDocumentsExpiring = '$adminDocuments/expiring-soon';
+  
+  // Test endpoints for registration validation
+  static const String testHealth = '$baseUrl/test/health';
+  static const String testPendingUsers = '$baseUrl/test/pending-users';
+  static const String testUserDetails = '$baseUrl/test/user-details';
+  static const String testApproveUser = '$baseUrl/test/approve';
+  static const String testRejectUser = '$baseUrl/test/reject';
   
   // Chat endpoints
   static const String chatHistory = '$baseUrl/chat/history';

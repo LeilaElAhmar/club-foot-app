@@ -21,9 +21,12 @@ import 'providers/player_provider.dart';
 import 'providers/alert_provider.dart';
 import 'screens/admin/documents/documents_list_screen.dart';
 import 'screens/messages_screen.dart';
+import 'screens/admin/pending_users_screen.dart';
 import 'providers/theme_provider.dart';
 import 'providers/training_provider.dart';
 import 'providers/match_provider.dart';
+import 'providers/notification_provider.dart';
+import 'providers/admin_provider.dart';
 
 void main() {
   runApp(const MyApp());
@@ -45,6 +48,8 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => AlertProvider()),
         ChangeNotifierProvider(create: (_) => TrainingProvider()),
         ChangeNotifierProvider(create: (_) => MatchProvider()),
+        ChangeNotifierProvider(create: (_) => NotificationProvider()),
+        ChangeNotifierProvider(create: (_) => AdminProvider()),
       ],
       child: Consumer<ThemeProvider>(
         builder: (context, themeProvider, child) {
@@ -70,6 +75,7 @@ class MyApp extends StatelessWidget {
               '/admin/dashboard': (context) => const AdminDashboardScreen(),
               '/admin/documents': (context) => const DocumentsListScreen(),
               '/messages': (context) => const MessagesScreen(),
+              '/admin/pending-users': (context) => const AdminPendingUsersScreen(),
             },
           );
         },

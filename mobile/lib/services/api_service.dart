@@ -3,6 +3,8 @@ import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 import '../config/api_config.dart';
 import '../models/models.dart';
+import '../models/notification_model.dart';
+import '../models/pending_user_model.dart';
 
 class ApiService {
   static Future<String?> getToken() async {
@@ -63,8 +65,115 @@ class ApiService {
     }
   }
 
+  static Future<Map<String, dynamic>> registerWithRole(Map<String, dynamic> userData) async {
+    final response = await http.post(
+      Uri.parse(ApiConfig.register),
+      headers: {'Content-Type': 'application/json'},
+      body: jsonEncode(userData),
+    );
+
+    if (response.statusCode == 200) {
+      return jsonDecode(response.body);
+    } else {
+      throw Exception('Échec d\'inscription');
+    }
+  }
+
   static Future<void> logout() async {
     await removeToken();
+  }
+
+  // ==================== NOTIFICATIONS ====================
+  
+  static Future<List<NotificationModel>> getAdminNotifications() async {
+    final response = await http.get(
+      Uri.parse('${ApiConfig.baseUrl}/admin/notifications'),
+      headers: await getHeaders(),
+    );
+
+    if (response.statusCode == 200) {
+      List<dynamic> data = jsonDecode(response.body);
+      return data.map((json) => NotificationModel.fromJson(json)).toList();
+    } else {
+      throw Exception('Failed to load notifications');
+    }
+  }
+  
+  static Future<void> markNotificationAsRead(int notificationId) async {
+    // Mock implementation for testing
+    print('Marking notification \$notificationId as read');
+  }
+
+  // ==================== TEST PENDING USERS ====================
+    
+  static Future<Map<String, dynamic>> testHealth() async {
+    final response = await http.get(
+      Uri.parse(ApiConfig.testHealth),
+    );
+      
+    if (response.statusCode == 200) {
+      return jsonDecode(response.body);
+    } else {
+      throw Exception('Failed to get health status');
+    }
+  }
+    
+static Future<List<PendingUserDetails>> getAllUsersWithDetails() async {
+  final response = await http.get(
+    Uri.parse('${ApiConfig.adminUsers}/all'),
+    headers: await getHeaders(),
+  );
+
+  print("STATUS CODE: ${response.statusCode}");
+  print("BODY: ${response.body}");
+
+  if (response.statusCode == 200) {
+    final List<dynamic> data = jsonDecode(response.body);
+    return data
+        .map((json) => PendingUserDetails.fromJson(json))
+        .toList();
+  } else {
+    throw Exception('Failed to load users');
+  }
+}
+    
+  static Future<Map<String, dynamic>> getUserDetails(int userId) async {
+    final response = await http.get(
+      Uri.parse('${ApiConfig.adminUsers}/$userId'),
+      headers: await getHeaders(),
+    );
+      
+    if (response.statusCode == 200) {
+      return jsonDecode(response.body);
+    } else {
+      throw Exception('Failed to load user details');
+    }
+  }
+    
+  static Future<Map<String, dynamic>> approveUser(int userId) async {
+    final response = await http.put(
+      Uri.parse('${ApiConfig.adminUsers}/$userId/approve'),
+      headers: await getHeaders(),
+    );
+      
+    if (response.statusCode == 200) {
+      return jsonDecode(response.body);
+    } else {
+      throw Exception('Failed to approve user');
+    }
+  }
+    
+  static Future<Map<String, dynamic>> rejectUser(int userId) async {
+    final response = await http.put(
+      Uri.parse('${ApiConfig.adminUsers}/$userId/reject'),
+      headers: await getHeaders(),
+    );
+      
+    if (response.statusCode == 200) {
+      return jsonDecode(response.body);
+    } else {
+      throw Exception('Failed to reject user');
+    }
   }
 
   // ==================== USERS ====================

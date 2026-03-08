@@ -3,7 +3,6 @@ import 'package:provider/provider.dart';
 import 'package:intl/intl.dart';
 import '../../core/theme/app_theme.dart';
 import '../../providers/training_provider.dart';
-import '../../providers/dashboard_provider.dart';
 import '../../models/models.dart';
 
 class EntrainementFormScreen extends StatefulWidget {

@@ -72,6 +72,7 @@ public class SecurityConfig {
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/auth/**").permitAll()
+                        .requestMatchers("/test/**").permitAll() // Accès public aux endpoints de test
                         .requestMatchers("/uploads/**").permitAll() // Accès public aux images
                         .requestMatchers("/users/**").authenticated() // Endpoints utilisateurs
                         .requestMatchers("/admin/**").hasRole("ADMIN")

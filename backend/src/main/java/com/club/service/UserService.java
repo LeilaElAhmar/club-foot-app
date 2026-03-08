@@ -11,6 +11,8 @@ import org.springframework.stereotype.Service;
 import java.time.LocalDateTime;
 import java.util.List;
 
+import org.springframework.data.domain.Sort;
+
 @Service
 public class UserService implements UserDetailsService {
 
@@ -39,7 +41,8 @@ public class UserService implements UserDetailsService {
                 }
 
                 user.setPassword(passwordEncoder.encode(user.getPassword()));
-                user.setRole(User.Role.INSCRIT);
+                user.setRole(User.Role.JOUEUR);
+                user.setStatus(User.UserStatus.PENDING);
                 user.setDateInscription(LocalDateTime.now());
                 return userRepository.save(user);
         }
@@ -121,6 +124,18 @@ public class UserService implements UserDetailsService {
         public User getUserById(Long id) {
                 return userRepository.findById(id)
                                 .orElseThrow(() -> new RuntimeException("Utilisateur non trouvé"));
+        }
+
+        public java.util.Optional<User> findById(Long id) {
+                return userRepository.findById(id);
+        }
+
+        public User save(User user) {
+                return userRepository.save(user);
+        }
+
+        public List<User> findByStatus(User.UserStatus status) {
+                return userRepository.findByStatus(status);
         }
 
         public void deleteUser(Long id) {

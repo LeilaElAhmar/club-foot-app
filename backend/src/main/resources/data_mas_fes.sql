@@ -14,20 +14,20 @@ SET FOREIGN_KEY_CHECKS = 1;
 
 
 -- 1. STAFF TECHNIQUE (Role: ENCADRANT)
-INSERT INTO users (email, password, nom, prenom, role, actif, telephone, adresse, date_inscription) VALUES
-('coach.gamondi@mas.ma', 'password', 'Gamondi', 'Miguel Angel', 'ENCADRANT', true, '0661223344', 'Résidence Al Ismailia, Fès', '2024-06-15 10:00:00'),
-('adjoint.benzekri@mas.ma', 'password', 'Benzekri', 'Khalid', 'ENCADRANT', true, '0661556677', 'Quartier Narjis, Fès', '2024-06-15 10:30:00'),
-('physique.moughit@mas.ma', 'password', 'Moughit', 'Hamza', 'ENCADRANT', true, '0661889900', 'Quartier Atlas, Fès', '2024-07-01 09:00:00'),
-('medecin.fassi@mas.ma', 'password', 'Fassi-Fihri', 'Driss', 'ENCADRANT', true, '0661112233', 'Route d Imouzzer, Fès', '2024-07-01 11:00:00'),
-('u21.coach@mas.ma', 'password', 'Lahlou', 'Mehdi', 'ENCADRANT', true, '0661445566', 'Zouagha, Fès', '2024-07-10 08:30:00'),
-('u19.coach@mas.ma', 'password', 'Sbai', 'Youssef', 'ENCADRANT', true, '0661778899', 'Sidi Brahim, Fès', '2024-07-10 14:00:00'),
-('kine.alami@mas.ma', 'password', 'Alami', 'Said', 'ENCADRANT', true, '0661001122', 'Bensouda, Fès', '2024-07-20 10:00:00'),
-('scout.taoussi@mas.ma', 'password', 'Taoussi', 'Rachid', 'ENCADRANT', true, '0661334455', 'Ain Chkef, Fès', '2024-08-01 12:00:00'),
-('futsal.coach@mas.ma', 'password', 'Amrani', 'Tarik', 'ENCADRANT', true, '0661667788', 'Oued Fès, Fès', '2024-08-15 16:00:00'),
-('reserve.coach@mas.ma', 'password', 'Filali', 'Mustapha', 'ENCADRANT', true, '0661990011', 'Quartier Talaa, Fès', '2024-08-20 10:00:00'),
-('admin@club.com', 'password', 'Admin', 'System', 'ADMIN', true, '0600000001', '1 Rue du Club', '2024-01-01 00:00:00'),
-('member@club.com', 'password', 'Martin', 'Pierre', 'ADHERENT', true, '0600000003', '3 Avenue du Sport', '2024-01-01 00:00:00'),
-('inscrit@club.com', 'password', 'Inscrit', 'Nouveau', 'INSCRIT', true, '0600000004', '4 Rue de la Paix', '2024-01-01 00:00:00');
+INSERT INTO users (email, password, nom, prenom, role, actif, telephone, adresse, date_inscription, status) VALUES
+('coach.gamondi@mas.ma', '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iAt6Z5EO', 'Gamondi', 'Miguel Angel', 'ENCADRANT', true, '0661223344', 'Résidence Al Ismailia, Fès', '2024-06-15 10:00:00', 'APPROVED'),
+('adjoint.benzekri@mas.ma', '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iAt6Z5EO', 'Benzekri', 'Khalid', 'ENCADRANT', true, '0661556677', 'Quartier Narjis, Fès', '2024-06-15 10:30:00', 'APPROVED'),
+('physique.moughit@mas.ma', '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iAt6Z5EO', 'Moughit', 'Hamza', 'ENCADRANT', true, '0661889900', 'Quartier Atlas, Fès', '2024-07-01 09:00:00', 'APPROVED'),
+('medecin.fassi@mas.ma', '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iAt6Z5EO', 'Fassi-Fihri', 'Driss', 'ENCADRANT', true, '0661112233', 'Route d Imouzzer, Fès', '2024-07-01 11:00:00', 'APPROVED'),
+('u21.coach@mas.ma', '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iAt6Z5EO', 'Lahlou', 'Mehdi', 'ENCADRANT', true, '0661445566', 'Zouagha, Fès', '2024-07-10 08:30:00', 'APPROVED'),
+('u19.coach@mas.ma', '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iAt6Z5EO', 'Sbai', 'Youssef', 'ENCADRANT', true, '0661778899', 'Sidi Brahim, Fès', '2024-07-10 14:00:00', 'APPROVED'),
+('kine.alami@mas.ma', '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iAt6Z5EO', 'Alami', 'Said', 'ENCADRANT', true, '0661001122', 'Bensouda, Fès', '2024-07-20 10:00:00', 'APPROVED'),
+('scout.taoussi@mas.ma', '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iAt6Z5EO', 'Taoussi', 'Rachid', 'ENCADRANT', true, '0661334455', 'Ain Chkef, Fès', '2024-08-01 12:00:00', 'APPROVED'),
+('futsal.coach@mas.ma', '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iAt6Z5EO', 'Amrani', 'Tarik', 'ENCADRANT', true, '0661667788', 'Oued Fès, Fès', '2024-08-15 16:00:00', 'APPROVED'),
+('reserve.coach@mas.ma', '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iAt6Z5EO', 'Filali', 'Mustapha', 'ENCADRANT', true, '0661990011', 'Quartier Talaa, Fès', '2024-08-20 10:00:00', 'APPROVED'),
+('admin@club.com', '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iAt6Z5EO', 'Admin', 'System', 'ADMIN', true, '0600000001', '1 Rue du Club', '2024-01-01 00:00:00', 'APPROVED'),
+('member@club.com', '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iAt6Z5EO', 'Martin', 'Pierre', 'ADHERENT', true, '0600000003', '3 Avenue du Sport', '2024-01-01 00:00:00', 'APPROVED'),
+('joueur@club.com', '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iAt6Z5EO', 'Joueur', 'Nouveau', 'JOUEUR', true, '0600000004', '4 Rue de la Paix', '2024-01-01 00:00:00', 'APPROVED');
 
 -- 2. ÉQUIPES (5)
 INSERT INTO equipes (nom, categorie, active, description, encadrant_id) VALUES

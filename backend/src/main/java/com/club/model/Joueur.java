@@ -39,6 +39,10 @@ public class Joueur {
 
     private String photo;
 
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id", referencedColumnName = "id")
+    private User user;
+
     @ManyToOne
     @JoinColumn(name = "equipe_id")
     private Equipe equipe;
@@ -151,5 +155,13 @@ public class Joueur {
 
     public void setNotes(String notes) {
         this.notes = notes;
+    }
+
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
     }
 }

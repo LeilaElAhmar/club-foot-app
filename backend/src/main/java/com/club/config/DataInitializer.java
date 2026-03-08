@@ -33,6 +33,7 @@ public class DataInitializer implements CommandLineRunner {
         admin.setNom("Admin");
         admin.setPrenom("System");
         admin.setRole(User.Role.ADMIN);
+        admin.setStatus(User.UserStatus.APPROVED);
         admin.setActif(true);
         admin.setTelephone("0600000001");
         admin.setAdresse("1 Rue du Club");

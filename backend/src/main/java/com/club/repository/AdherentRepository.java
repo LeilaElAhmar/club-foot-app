@@ -1,0 +1,15 @@
+package com.club.repository;
+
+import com.club.model.Adherent;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import java.util.Optional;
+
+@Repository
+public interface AdherentRepository extends JpaRepository<Adherent, Long> {
+    Optional<Adherent> findByMatricule(String matricule);
+    Optional<Adherent> findByUserId(Long userId);
+    boolean existsByMatricule(String matricule);
+    boolean existsByUserId(Long userId);
+}

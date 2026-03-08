@@ -4,9 +4,7 @@ import 'package:image_picker/image_picker.dart';
 import 'dart:io';
 import '../../core/theme/app_theme.dart';
 import '../../providers/auth_provider.dart';
-import '../../providers/theme_provider.dart';
 import '../../models/models.dart';
-import '../../services/api_service.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});

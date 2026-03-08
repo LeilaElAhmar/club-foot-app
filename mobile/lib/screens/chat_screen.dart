@@ -84,9 +84,9 @@ class _ChatScreenState extends State<ChatScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(widget.teamName, style: TextStyle(color: masYellow)),
+        title: Text(widget.teamName, style: const TextStyle(color: masYellow)),
         backgroundColor: masBlack,
-        iconTheme: IconThemeData(color: masYellow),
+        iconTheme: const IconThemeData(color: masYellow),
         actions: [
           Consumer<ChatProvider>(
             builder: (context, chat, child) {
@@ -108,7 +108,7 @@ class _ChatScreenState extends State<ChatScreen> {
             children: [
               Expanded(
                 child: chatProvider.isLoading
-                    ? Center(child: CircularProgressIndicator(color: masBlack))
+                    ? const Center(child: CircularProgressIndicator(color: masBlack))
                     : ListView.builder(
                         controller: _scrollController,
                         padding: const EdgeInsets.all(16.0),

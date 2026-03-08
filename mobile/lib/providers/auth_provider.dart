@@ -62,6 +62,24 @@ class AuthProvider extends ChangeNotifier {
     }
   }
 
+  Future<bool> registerWithRole(Map<String, dynamic> userData) async {
+    _isLoading = true;
+    _error = null;
+    notifyListeners();
+
+    try {
+      await ApiService.registerWithRole(userData);
+      _isLoading = false;
+      notifyListeners();
+      return true;
+    } catch (e) {
+      _error = e.toString();
+      _isLoading = false;
+      notifyListeners();
+      return false;
+    }
+  }
+
   Future<void> logout() async {
     await ApiService.logout();
     

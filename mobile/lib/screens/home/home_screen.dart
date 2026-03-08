@@ -7,6 +7,8 @@ import '../equipes/equipes_screen.dart';
 import '../joueurs/joueurs_screen.dart';
 import '../users/users_screen.dart';
 import '../profile/profile_screen.dart';
+import '../notifications/notifications_screen.dart';
+import '../admin/user_validation_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -198,10 +200,24 @@ class _HomeScreenState extends State<HomeScreen> {
           },
         ),
         ActionCard(
+          title: 'Validation Comptes',
+          icon: Icons.admin_panel_settings,
+          onTap: () {
+            Navigator.push(context, MaterialPageRoute(builder: (_) => const UserValidationScreen()));
+          },
+        ),
+        ActionCard(
           title: 'Messages',
           icon: Icons.chat,
           onTap: () {
             Navigator.pushNamed(context, '/messages');
+          },
+        ),
+        ActionCard(
+          title: 'Notifications',
+          icon: Icons.notifications_active,
+          onTap: () {
+            Navigator.push(context, MaterialPageRoute(builder: (_) => const NotificationsScreen()));
           },
         ),
       ];
@@ -236,10 +252,10 @@ class _HomeScreenState extends State<HomeScreen> {
           },
         ),
         ActionCard(
-          title: 'Mes Alertes',
+          title: 'Notifications',
           icon: Icons.notifications_active,
           onTap: () {
-            Navigator.pushNamed(context, '/calendar'); // Using calendar for now or a dedicated alerts route if exists
+            Navigator.push(context, MaterialPageRoute(builder: (_) => const NotificationsScreen()));
           },
         ),
         ActionCard(

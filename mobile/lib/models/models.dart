@@ -1,4 +1,7 @@
 export 'document.dart';
+export 'player_registration.dart';
+export 'encadrant_registration.dart';
+export 'adherent_registration.dart';
 
 // User Model
 class User {

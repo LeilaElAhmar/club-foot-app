@@ -11,4 +11,5 @@ public interface CotisationRepository extends JpaRepository<Cotisation, Long> {
     List<Cotisation> findByUserId(Long userId);
     List<Cotisation> findBySaison(String saison);
     List<Cotisation> findByStatut(Cotisation.Statut statut);
+    void deleteByUserId(Long userId);
 }
